@@ -13,7 +13,6 @@ fn main() {
         else {
             i = (1000 + i - line[1..].parse::<u64>().unwrap() ) % 100;
             }
-        println!("i is {}", i);
         if i == 0 {
             result += 1;
         }
@@ -26,12 +25,4 @@ fn read_lines<P>(filename: P) -> io::Result<io::Lines<io::BufReader<File>>>
 where P: AsRef<Path>, {
     let file = File::open(filename)?;
     Ok(io::BufReader::new(file).lines())
-}
-
-fn first_byte(s: &str) -> Option<&u8> {
-    return s.as_bytes().get(0);
-}
-
-fn other_bytes(s: &str) -> Option<&[u8]> {
-    return s.as_bytes().get(1..);
 }
